@@ -6,7 +6,7 @@ include("config/config.php");
 $api_key="e8b4c499140641a1baf34db3566229a4";
  
 // URL API 
-$url="https://newsapi.org/v2/top-headlines?country=us&category=technology&apiKey=".$api_key;
+$url="https://newsapi.org/v2/top-headlines?country=us&category=sport&apiKey=".$api_key;
  
 // menyimpan hasil dalam variabel
 $data=http_request_get($url);
