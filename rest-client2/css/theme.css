@@ -32,7 +32,7 @@ body {
 
 /* Navbar */
 .navbar {
-	background: linear-gradient(180deg, rgba(2, 132, 199, 0.12), rgba(2, 132, 199, 0.06)) !important;
+    background: linear-gradient(180deg, rgba(2, 132, 199, 0.12), rgba(2, 132, 199, 0.06)) !important;
 	backdrop-filter: saturate(140%) blur(6px);
 	border-bottom: 1px solid var(--border);
 }
@@ -58,6 +58,75 @@ html[data-theme="dark"] .navbar {
 	color: var(--text) !important;
 }
 
+/* Polished navbar/menu styles */
+.navbar { padding: 0.6rem 1rem; }
+.navbar .nav-item { margin-left: 0.6rem; }
+.navbar .nav-link { padding: .55rem .6rem; border-radius: 8px; transition: background .15s, color .15s; }
+.navbar .nav-link:hover { background: rgba(255,255,255,0.02); }
+.navbar .navbar-brand { font-size: 1.05rem; }
+.navbar .theme-toggle { margin-left: .6rem; }
+
+/* softer active state for nav links */
+.navbar .nav-link.active { background: linear-gradient(90deg, rgba(14,165,233,0.08), rgba(125,211,252,0.04)); color: var(--primary) !important; font-weight:600; }
+
+/* Hide the endpoint-badge class if accidentally reintroduced */
+.endpoint-badge { display: none !important; }
+
+/* Buttons polish for filter area (Tampilkan / Reset) */
+.form-inline .btn, .hero form .btn, .form-group .btn {
+	min-height: 46px;
+	padding: 0 18px;
+	border-radius: 10px;
+	font-weight: 700;
+	letter-spacing: 0.2px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* Soft reset button (used as .btn-soft) */
+.btn-soft {
+	background: transparent;
+	border: 1px solid rgba(255,255,255,0.06);
+	color: var(--muted);
+	padding: .5rem .9rem;
+	border-radius: 10px;
+	transition: background .12s, color .12s, transform .08s;
+}
+.btn-soft:hover { background: rgba(255,255,255,0.02); color: var(--text); transform: translateY(-1px); }
+
+/* Gradient primary button (Tampilkan) */
+.btn-gradient {
+	background: linear-gradient(90deg, var(--primary) 0%, #7dd3fc 100%);
+	color: var(--primary-contrast);
+	border: none;
+	box-shadow: 0 8px 30px rgba(14,165,233,0.12);
+}
+
+/* Dark mode specifics: ensure strong contrast */
+html[data-theme="dark"] .btn-gradient { color: #fff !important; }
+html:not([data-theme="dark"]) .btn-gradient { color: #04263b !important; }
+html[data-theme="dark"] .btn-soft { background: rgba(255,255,255,0.02) !important; color: var(--text) !important; border-color: rgba(255,255,255,0.06) !important; }
+
+/* Hover/active micro-interactions */
+.btn-gradient:hover { transform: translateY(-2px); filter:brightness(1.03); }
+.btn-gradient:active, .btn-soft:active { transform: translateY(0); }
+
+/* Tighter spacing in filter forms */
+.form-inline .form-group { margin-right: .6rem; }
+
+/* Dark-mode navbar: use a stylish gradient and soft glow instead of pure black */
+html[data-theme="dark"] .navbar {
+	background: linear-gradient(90deg, #061221 0%, #071428 40%, rgba(11,18,32,0.85) 100%) !important;
+	border-bottom-color: rgba(255,255,255,0.04) !important;
+	box-shadow: 0 6px 24px rgba(2,6,23,0.55) !important;
+	backdrop-filter: blur(6px) saturate(130%);
+}
+
+/* Slightly brighter brand on dark navbar */
+html[data-theme="dark"] .navbar .navbar-brand { color: #e6f7ff !important; }
+
+
 /* Theme toggle button */
 .theme-toggle {
 	border: 1px solid var(--border);
@@ -70,6 +139,31 @@ html[data-theme="dark"] .navbar {
 }
 
 .theme-toggle:hover { opacity: 0.9; }
+
+/* Language toggle buttons beside theme control */
+.lang-group { margin-right: 6px; }
+.lang-toggle {
+	border-radius: 9999px;
+	padding: 6px 10px;
+	font-weight:600;
+	color: var(--text);
+	background: transparent;
+	border: 1px solid rgba(0,0,0,0.06);
+}
+.lang-toggle.active {
+	background: linear-gradient(90deg, var(--primary), #7dd3fc);
+	color: var(--primary-contrast) !important;
+	box-shadow: 0 8px 20px rgba(14,165,233,0.12);
+}
+html[data-theme="dark"] .lang-toggle { border-color: rgba(255,255,255,0.06); color: var(--muted); }
+/* In dark mode the active language button should remain readable on the gradient
+   — force a light text color and a subtle glow so it doesn't disappear */
+html[data-theme="dark"] .lang-toggle.active {
+	color: #ffffff !important;
+	background: linear-gradient(90deg, #22c1ff 0%, #0ea5e9 100%);
+	box-shadow: 0 8px 20px rgba(34,193,255,0.12);
+	border-color: transparent !important;
+}
 
 /* Cards grid */
 .container { max-width: 1200px; }
@@ -116,5 +210,574 @@ a:hover { opacity: 0.9; }
 
 /* Smooth transitions for theme change */
 html, body, .card, .navbar { transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease; }
+
+
+/* Hero utilities */
+.hero {
+    background: linear-gradient(135deg, rgba(14,165,233,.18), rgba(14,165,233,.06));
+    border: 1px solid var(--border);
+    box-shadow: var(--card-shadow);
+    border-radius: 16px;
+}
+
+html[data-theme="dark"] .hero {
+    background: linear-gradient(135deg, rgba(56,189,248,.12), rgba(2,6,23,.3));
+}
+
+/* FORCE high-contrast for descriptions in dark mode */
+html[data-theme="dark"] .card .card-text,
+html[data-theme="dark"] .card .card-body p,
+html[data-theme="dark"] .card .card-body {
+  color: #f1f5f9 !important;
+}
+
+/* Home hero text colors */
+.hero-title { color: #172554; }
+.hero-sub { color: #334155; max-width: 600px; margin: 0 auto 22px auto; }
+html[data-theme="dark"] .hero-title { color: #f8fafc !important; }
+html[data-theme="dark"] .hero-sub { color: #e5e7eb !important; }
+/* Ensure feature box text remains readable in dark */
+html[data-theme="dark"] .feature-box h5 { color: #e5e7eb !important; }
+html[data-theme="dark"] .feature-box .text-muted { color: #cbd5e1 !important; }
+/* Decorative glow */
+.hero-glow { position:absolute; right:-100px; top:-60px; pointer-events:none; width:580px; height:220px; z-index:0; background: radial-gradient(circle,rgba(14,165,233,.25) 22%,rgba(2,6,23,0) 80%); }
+/* Feature box visuals */
+.feature-box { background: rgba(14,165,233,0.05); border-radius: 14px; box-shadow: var(--card-shadow); transition: box-shadow .18s,transform .18s; min-height: 178px; border:1.5px solid #e0e7ef; cursor:pointer; }
+.feature-box:hover { box-shadow: 0 8px 40px #38bdf833, var(--card-shadow); transform:translateY(-2px) scale(1.03); }
+html[data-theme="dark"] .feature-box { background: rgba(56,189,248,0.13); border-color: #334155; }
+.feature-icon svg { display:inline-block; height:2.5em!important; width:2.5em!important; }
+
+/* Team card & avatar */
+.team-card { background: rgba(255,255,255,0.02); border-radius: 12px; border:1px solid var(--border); }
+.team-card .avatar { width:64px; height:64px; line-height:64px; border-radius:50%; margin:0 auto; background:var(--primary); color:var(--primary-contrast); font-weight:700; box-shadow:var(--card-shadow); }
+.team-card .small { color:var(--muted); }
+
+/* Footer improvements */
+footer { background: transparent; padding:28px 0; }
+
+@media (max-width: 768px) {
+	.hero-title { font-size: 2rem; }
+	.hero-sub { font-size: .95rem; }
+}
+
+/* Home-specific polish */
+.btn-gradient {
+	background: linear-gradient(90deg, var(--primary) 0%, #7dd3fc 100%);
+	color: var(--primary-contrast);
+	border: none;
+	box-shadow: 0 8px 30px rgba(14,165,233,0.12);
+}
+.btn-gradient:hover { transform: translateY(-2px); }
+
+/* Hero CTA button polish: consistent sizing, spacing and look */
+.hero .btn-lg {
+	height: 48px;
+	padding: 0 20px;
+	border-radius: 12px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 700;
+	letter-spacing: 0.2px;
+	box-shadow: 0 8px 26px rgba(2,6,23,0.08);
+}
+
+.hero .btn-outline-secondary {
+	background: transparent;
+	border: 1px solid rgba(2,6,23,0.06);
+	color: var(--text);
+	padding: 0 18px;
+	height: 48px;
+	border-radius: 12px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: background .12s, border-color .12s, color .12s, transform .08s;
+}
+.hero .btn-outline-secondary:hover { background: rgba(0,0,0,0.04); transform: translateY(-1px); }
+
+/* Dark mode tweaks for hero buttons */
+html[data-theme="dark"] .hero .btn-gradient { box-shadow: 0 10px 36px rgba(56,189,248,0.12); color: #04263b !important; }
+html[data-theme="dark"] .hero .btn-outline-secondary { background: rgba(255,255,255,0.02) !important; color: #cfeafe !important; border-color: rgba(255,255,255,0.06) !important; }
+
+/* Small gap safety in case layout doesn't use gap */
+.hero .d-flex .btn + .btn { margin-left: 10px; }
+
+.card.p-3.text-center .h1 { font-size: 2.25rem; font-weight:700; }
+
+.testimonial { border-radius: 10px; background: rgba(2,6,23,0.02); border:1px solid var(--border); transition: transform .18s, box-shadow .18s; }
+.testimonial:hover { transform: translateY(-4px); box-shadow: 0 12px 48px rgba(2,6,23,0.06); }
+
+.badge-secondary { background: rgba(99,102,241,0.08); color: var(--text); border-radius: 999px; padding: 8px 12px; border:1px solid var(--border); }
+
+/* small entrance animation for cards */
+@keyframes enterUp { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
+.card { animation: enterUp .28s ease both; }
+
+/* ensure hero form controls look cohesive */
+.hero .form-control { border-radius: 10px; border:1px solid var(--border); }
+
+/* responsive tweaks */
+@media (max-width: 576px) {
+	.hero .form-control { min-width: 120px; }
+	.card.p-3.text-center .h1 { font-size: 1.6rem; }
+}
+
+/* Dark-mode form and button adjustments for accessibility */
+html[data-theme="dark"] .form-control {
+	background: rgba(255,255,255,0.02);
+	color: var(--text);
+	border-color: rgba(255,255,255,0.06);
+}
+html[data-theme="dark"] .form-control::placeholder { color: rgba(229,231,235,0.5); }
+html[data-theme="dark"] .btn-outline-secondary {
+	color: #cfeafe;
+	border-color: rgba(255,255,255,0.08);
+	background: transparent;
+}
+html[data-theme="dark"] .badge-secondary { background: rgba(255,255,255,0.03); color: #cbd5e1; border-color: rgba(255,255,255,0.04); }
+html[data-theme="dark"] .btn-gradient { box-shadow: 0 10px 40px rgba(56,189,248,0.12); }
+
+/* Improve hero image contrast overlay if needed */
+.hero-image::after {
+	content: "";
+	position: absolute;
+	inset: 0; border-radius: 16px;
+	background: linear-gradient(180deg, rgba(2,6,23,0.0) 0%, rgba(2,6,23,0.18) 100%);
+	pointer-events: none;
+}
+
+/* Hero specific tweaks */
+.hero .trusted-sources { opacity: .8; }
+.hero-image img { display:block; width:100%; height:auto; }
+.hero .list-unstyled li { color: var(--muted); }
+.hero .btn-outline-secondary { border-radius: 10px; }
+
+/* Improve hero search input/button visuals */
+/* Hero form layout: centered, clean */
+.hero form { gap: 12px; display:flex; align-items:center; }
+.hero .form-control { height:50px; padding:12px 16px; font-size:1rem; border-radius:10px; background: rgba(255,255,255,0.98); }
+.hero select.form-control { height:50px; padding:8px 12px; }
+.hero .btn-gradient { height:50px; padding:0 22px; font-weight:700; border-radius:10px; }
+.hero .btn-outline-secondary { height:50px; padding:0 22px; border-radius:10px; display:inline-flex; align-items:center; }
+
+/* Make placeholder and input colors readable in dark mode */
+html[data-theme="dark"] .hero .form-control { background: rgba(255,255,255,0.03); color: var(--text); border-color: rgba(255,255,255,0.06); }
+html[data-theme="dark"] .hero .form-control::placeholder { color: rgba(203,213,225,0.55); }
+
+/* Tighter spacing between inputs on smaller screens */
+@media (max-width: 768px) {
+	.hero form { gap:8px; flex-direction:column; align-items:stretch; }
+	.hero .form-control, .hero select.form-control, .hero .btn-gradient { height:48px; width:100%; }
+	.hero .btn-gradient, .hero .btn-outline-secondary { width:100%; }
+}
+
+/* make buttons colors pop slightly more on dark */
+html[data-theme="dark"] .btn-gradient { background: linear-gradient(90deg, #22c1ff 0%, #0ea5e9 100%); color: #04263b; }
+html[data-theme="dark"] .btn-outline-secondary { color: #cfeafe; border-color: rgba(255,255,255,0.06); }
+
+/* improve hero image stacking context so overlay works reliably */
+.hero-image { position: relative; }
+.hero-image::after { content: ""; position:absolute; inset:0; border-radius:16px; pointer-events:none; }
+
+/* Tidy CTA and spacing for light/dark */
+.hero .btn-lg { box-shadow: none; }
+.hero .btn-outline-secondary { background: transparent; }
+html[data-theme="dark"] .hero .btn-outline-secondary { border-color: rgba(255,255,255,0.06); color: #cfeafe; }
+html:not([data-theme="dark"]) .hero .form-control { background: #fff; }
+
+/* Extra dark-mode overrides to catch any remaining black text from Bootstrap */
+html[data-theme="dark"] {
+	color-scheme: dark;
+}
+
+html[data-theme="dark"] .lead,
+html[data-theme="dark"] p,
+html[data-theme="dark"] .small,
+html[data-theme="dark"] label,
+html[data-theme="dark"] strong,
+html[data-theme="dark"] .nav-link,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .card * {
+	color: var(--text) !important;
+}
+
+/* Ensure placeholder and input text are readable */
+html[data-theme="dark"] ::placeholder { color: rgba(229,231,235,0.55) !important; }
+
+/* Specific: remove black color from bootstrap-outline elements */
+html[data-theme="dark"] .text-dark { color: var(--text) !important; }
+html[data-theme="dark"] .form-control, html[data-theme="dark"] .form-control:focus { color: var(--text) !important; }
+
+/* Make sure table/text elements in cards are visible */
+html[data-theme="dark"] table, html[data-theme="dark"] td, html[data-theme="dark"] th { color: var(--text) !important; }
+
+/* Footer and small notes */
+html[data-theme="dark"] footer, html[data-theme="dark"] footer * { color: var(--muted) !important; }
+
+/* Safety: links in dark mode should be lighter */
+html[data-theme="dark"] a { color: #7dd3fc !important; }
+
+/* Unify dark-mode text color across all pages to match About page */
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6,
+html[data-theme="dark"] p,
+html[data-theme="dark"] li,
+html[data-theme="dark"] span,
+html[data-theme="dark"] label,
+html[data-theme="dark"] small,
+html[data-theme="dark"] strong,
+html[data-theme="dark"] .card .card-body,
+html[data-theme="dark"] .navbar .nav-link,
+html[data-theme="dark"] .badge,
+html[data-theme="dark"] .section-title {
+  color: var(--text) !important;
+}
+
+
+/* VERY BROAD SAFEGUARD: force readable text colors in dark mode across the whole app.
+   This will override any leftover black text coming from inline/bootstrap defaults.
+   We intentionally exclude images and SVGs so we don't affect graphical assets. */
+html[data-theme="dark"] *:not(img):not(svg):not(path) {
+	color: var(--text) !important;
+}
+
+/* Exceptions where darker backgrounds should keep contrast (buttons/badges) */
+html[data-theme="dark"] .btn-gradient,
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .badge-info {
+	color: var(--primary-contrast) !important;
+}
+
+/* Ensure links keep their accent color but remain readable */
+html[data-theme="dark"] a { color: #7dd3fc !important; }
+
+/* Inputs and placeholders */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+	color: var(--text) !important;
+	background: rgba(255,255,255,0.03) !important;
+	border-color: rgba(255,255,255,0.06) !important;
+}
+html[data-theme="dark"] ::placeholder { color: rgba(229,231,235,0.55) !important; }
+
+/* Make sure icons that are text-based remain visible when used inline */
+html[data-theme="dark"] .text-muted { color: var(--muted) !important; }
+
+/* FINAL FALLBACK: strongest possible safeguard for dark mode
+	 - Covers the body and all descendants including pseudo elements
+	 - Forces readable text color, neutral backgrounds where appropriate,
+		 and reasonable border contrast. Keeps images/SVGs untouched.
+	 - This block is deliberately last in the file and uses !important to
+		 defeat any remaining Bootstrap or inline color defaults.
+*/
+html[data-theme="dark"] body,
+html[data-theme="dark"] body *,
+html[data-theme="dark"] body *::before,
+html[data-theme="dark"] body *::after {
+		color: var(--text) !important;
+		background-color: transparent !important;
+		border-color: rgba(255,255,255,0.06) !important;
+}
+
+/* Keep images, SVGs and path elements unaffected */
+html[data-theme="dark"] img,
+html[data-theme="dark"] svg,
+html[data-theme="dark"] path {
+		color: initial !important;
+		background-color: initial !important;
+}
+
+/* Targeted fix: feature-box small descriptions were appearing very faint.
+   Force readable muted color with full opacity and slightly larger line-height
+   so the three feature blurbs are clearly legible on dark backgrounds. */
+html[data-theme="dark"] .feature-box .small,
+html[data-theme="dark"] .feature-box .text-muted {
+	color: rgba(203,213,225,0.88) !important; /* slate-200 */
+	opacity: 1 !important;
+	line-height: 1.45 !important;
+	font-size: 0.95rem !important;
+}
+
+/* Extra-high-specificity selectors for stubborn cases (first column / grid variants) */
+html[data-theme="dark"] .row.row-cols-1.row-cols-md-3 > .col:nth-child(1) .feature-box .small,
+html[data-theme="dark"] .row.row-cols-1.row-cols-md-3 > .col:nth-child(1) .feature-box .text-muted,
+html[data-theme="dark"] .row .col.d-flex > .feature-box .small,
+html[data-theme="dark"] .row .col.d-flex > .feature-box .text-muted {
+	color: rgba(203,213,225,0.96) !important; /* slightly brighter */
+	opacity: 1 !important;
+	mix-blend-mode: normal !important;
+	background: transparent !important;
+}
+
+/* also make sure the .feature-box container doesn't apply unexpected blending */
+html[data-theme="dark"] .feature-box {
+	-webkit-font-smoothing:antialiased !important;
+	-moz-osx-font-smoothing:grayscale !important;
+}
+
+/* Make native select dropdowns and their options readable in dark mode.
+   Note: option styling is limited by browser/OS, but these rules improve
+   visibility in Chrome/Edge/Firefox on most platforms. */
+html[data-theme="dark"] select.form-control,
+html[data-theme="dark"] select,
+html[data-theme="dark"] .filter-input,
+html[data-theme="dark"] select.form-control:focus {
+	color: var(--text) !important;
+	background: var(--surface) !important;
+	border-color: rgba(255,255,255,0.08) !important;
+	-webkit-text-fill-color: var(--text) !important; /* Chrome */
+}
+
+/* Options in the dropdown */
+html[data-theme="dark"] select option,
+html[data-theme="dark"] .filter-input option {
+	color: var(--text) !important;
+	background: var(--surface) !important;
+}
+
+/* Selected option highlight inside native dropdowns */
+html[data-theme="dark"] select option:checked {
+	background: rgba(56,189,248,0.12) !important;
+	color: var(--text) !important;
+}
+
+/* On some platforms the select's value uses -webkit-text-fill-color; ensure it matches */
+html[data-theme="dark"] select::-ms-value,
+html[data-theme="dark"] select::-ms-expand,
+html[data-theme="dark"] select {
+	-webkit-text-fill-color: var(--text) !important;
+}
+
+/* About page panel and watermark */
+.about-panel { border-radius: 14px; overflow: hidden; }
+.about-panel .card-body { position: relative; }
+.about-panel .lead { color: var(--muted); font-size: 1.05rem; }
+.about-panel h1 { font-weight:700; }
+
+.about-watermark {
+	position: absolute;
+	right: 18px;
+	bottom: 14px;
+	font-size: 0.85rem;
+	color: rgba(255,255,255,0.06);
+	pointer-events: none;
+	user-select: none;
+	letter-spacing: 0.4px;
+}
+
+/* Dark-mode gradient background for the about panel */
+html[data-theme="dark"] .about-panel { background: linear-gradient(180deg, rgba(8,12,20,0.45), rgba(6,10,18,0.6)); border: 1px solid rgba(255,255,255,0.04); }
+html[data-theme="dark"] .about-panel .about-watermark { color: rgba(255,255,255,0.06); }
+
+/* About image + overlay improvements */
+.about-image img { display:block; width:100%; height:auto; border-radius:12px; }
+.about-image .about-overlay { position:absolute; inset:0; background: linear-gradient(180deg, rgba(2,6,23,0.0), rgba(2,6,23,0.45)); pointer-events:none; }
+.about-panel { animation: fadeInUp .36s ease both; }
+@keyframes fadeInUp { from { opacity:0; transform: translateY(8px);} to { opacity:1; transform:none; } }
+
+/* Improve watermark visibility slightly on large screens */
+@media (min-width: 992px) {
+	.about-watermark { right: 36px; bottom: 20px; font-size:0.9rem; color: rgba(255,255,255,0.05); }
+}
+
+/* Ensure hero image sits to the right of the text on large screens */
+@media (min-width: 992px) {
+	.hero .row { display:flex; flex-wrap:nowrap; align-items:center; }
+	.hero .col-lg-7 { flex: 0 0 60%; max-width: 60%; text-align: left; }
+	.hero .col-lg-5 { flex: 0 0 40%; max-width: 40%; display:flex; justify-content:flex-end; }
+	.hero .hero-image { max-width:420px; width:100%; }
+	.hero .hero-image img { width:100%; height:auto; display:block; border-radius:12px; }
+}
+
+/* Decorative gradient behind the hero image (right side) */
+@media (min-width: 992px) {
+	.hero { position: relative; }
+	.hero::after {
+		content: "";
+		position: absolute;
+		right: 40px;
+		top: 30px;
+		width: 420px;
+		height: 220px;
+		border-radius: 18px;
+		background: linear-gradient(135deg, rgba(125,211,252,0.18), rgba(56,189,248,0.08));
+		filter: blur(18px) saturate(120%);
+		z-index: 0;
+		pointer-events: none;
+	}
+	.hero .hero-image { position: relative; z-index: 2; }
+}
+
+/* Small screens: keep stacked, full width image */
+@media (max-width: 991px) {
+	.hero .col-lg-7, .hero .col-lg-5 { max-width:100%; flex: 0 0 100%; }
+	.hero .hero-image { max-width:100%; margin-top:18px; }
+}
+
+/* Decorative gradient glow / colored shadow for about card in dark mode */
+html[data-theme="dark"] .about-panel::before {
+	content: "";
+	position: absolute;
+	inset: -2px -2px auto -2px;
+	height: 8px;
+	left: 0;
+	right: 0;
+	border-radius: 14px;
+	background: linear-gradient(90deg, rgba(34,197,94,0.08), rgba(56,189,248,0.08), rgba(99,102,241,0.07));
+	filter: blur(18px);
+	pointer-events: none;
+	z-index: 0;
+}
+
+html[data-theme="dark"] .about-panel { position: relative; z-index: 1; box-shadow: 0 20px 60px rgba(2,6,23,0.6), 0 2px 10px rgba(56,189,248,0.03) inset; }
+
+
+/* Blog-style decorative accent */
+.about-panel {
+	position: relative;
+	overflow: visible;
+}
+.about-panel::before {
+	content: "";
+	position: absolute;
+	left: -2px;
+	top: -2px;
+	bottom: -2px;
+	width: 6px;
+	border-radius: 12px 0 0 12px;
+	background: linear-gradient(180deg, rgba(56,189,248,0.9), rgba(125,211,252,0.5));
+	filter: blur(12px);
+	opacity: 0.14;
+	pointer-events: none;
+}
+
+/* soft vignette on image */
+.about-image .about-overlay { background: linear-gradient(180deg, rgba(2,6,23,0.0), rgba(2,6,23,0.55)); }
+
+/* make headings pop slightly */
+.about-panel h1, .about-panel h3 { text-shadow: 0 1px 0 rgba(0,0,0,0.45); }
+
+/* subtle card glow on hover */
+.about-panel:hover { box-shadow: 0 24px 80px rgba(2,6,23,0.6); transform: translateY(-3px); transition: transform .18s, box-shadow .18s; }
+
+
+
+
+
+/* Make the 'Tampilkan' / primary filter button readable in dark mode */
+html[data-theme="dark"] form .btn-gradient,
+html[data-theme="dark"] .form-inline .btn-gradient,
+html[data-theme="dark"] .btn-gradient.btn-lg {
+	color: #fff !important;
+	font-weight: 700;
+	text-shadow: 0 1px 0 rgba(0,0,0,0.15);
+}
+
+/* Buttons */
+.btn-gradient {
+  background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+  color: #fff !important;
+  border: none;
+  box-shadow: var(--card-shadow);
+}
+.btn-gradient:hover { opacity: .95; }
+
+/* About readability */
+.about-muted { color: var(--muted); }
+html[data-theme="dark"] .about-muted { color: #cbd5e1 !important; }
+.about-card p, .about-card li { color: var(--text); }
+html[data-theme="dark"] .about-card p, html[data-theme="dark"] .about-card li { color: #e5e7eb; }
+
+/* Team card */
+.team-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+html[data-theme="dark"] .team-card { background: #0f172a; }
+.team-card .avatar {
+  width: 48px; height: 48px; border-radius: 9999px; display:inline-flex; align-items:center; justify-content:center; font-weight:700; color:#0b1220; background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+}
+html[data-theme="dark"] .team-card .text-muted { color: #cbd5e1 !important; }
+
+/* Global muted text override for dark mode */
+html[data-theme="dark"] .text-muted { color: #cbd5e1 !important; }
+html[data-theme="dark"] .small.text-muted { color: #cbd5e1 !important; }
+html[data-theme="dark"] p.text-muted { color: #cbd5e1 !important; }
+/* Feature box specific paragraph color */
+html[data-theme="dark"] .feature-box .text-muted { color: #cbd5e1 !important; }
+
+/* Force high-contrast for feature descriptions in dark mode */
+html[data-theme="dark"] .feature-box .small,
+html[data-theme="dark"] .feature-box small,
+html[data-theme="dark"] .feature-box p,
+html[data-theme="dark"] .feature-box .text-muted {
+  color: #e5e7eb !important;
+  opacity: 1 !important;
+}
+
+.feature-desc { color: var(--muted); }
+html[data-theme="dark"] .feature-desc { color: #e5e7eb !important; opacity: 1 !important; }
+
+/* FINAL safeguard: readable feature descriptions in dark mode */
+html[data-theme="dark"] body .feature-box .small.text-muted,
+html[data-theme="dark"] body .feature-box div.small.text-muted,
+html[data-theme="dark"] body .feature-box .text-muted.small,
+html[data-theme="dark"] body .feature-box small.text-muted,
+html[data-theme="dark"] body .feature-box .feature-desc,
+html[data-theme="dark"] body .feature-box .feature-desc.small,
+html[data-theme="dark"] body .feature-box .feature-desc.text-muted {
+  color: #e5e7eb !important;
+  opacity: 1 !important;
+}
+
+/* Filter bar polish (light + dark) */
+.filter-card { border-radius: 16px; }
+.filter-label { display:block; font-weight:600; margin-bottom:6px; color: var(--text); letter-spacing:.2px; }
+html[data-theme="dark"] .filter-label { color: #e5e7eb; }
+.filter-card .form-control.filter-input { border-radius: 12px; border: 1px solid var(--border); color: var(--text); background: var(--surface); height: 44px; }
+html[data-theme="dark"] .filter-card .form-control.filter-input { background: #0f172a; border-color: #334155; color: #e5e7eb; }
+.filter-card .form-control.filter-input::placeholder { color: #9aa3af; }
+html[data-theme="dark"] .filter-card .form-control.filter-input::placeholder { color: #94a3b8; }
+.filter-card .form-control.filter-input:focus { box-shadow: 0 0 0 .2rem rgba(14,165,233,.22); border-color: #0ea5e9; }
+.btn-soft { background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 10px; height:44px; padding:0 16px; }
+html[data-theme="dark"] .btn-soft { color: #e5e7eb; border-color: #334155; }
+.endpoint-badge { font-size: .9rem; color: var(--muted); margin-left: 8px; }
+html[data-theme="dark"] .endpoint-badge { color: #cbd5e1; }
+
+/* Ensure gradient button text remains visible after broad dark overrides */
+html[data-theme="dark"] .btn-gradient { color: #ffffff !important; }
+
+/* NEWS CARD: make text clearly visible in dark mode */
+html[data-theme="dark"] .card .card-title,
+html[data-theme="dark"] .card h6.card-title,
+html[data-theme="dark"] .card .card-text,
+html[data-theme="dark"] .card .text-muted,
+html[data-theme="dark"] .card small,
+html[data-theme="dark"] .card a {
+  color: #e5e7eb !important; /* bright slate-200 */
+}
+html[data-theme="dark"] .card .badge { color: #0b1220 !important; }
+html[data-theme="dark"] .card .badge.badge-info { background-color:#38bdf8 !important; color:#0b1220 !important; }
+html[data-theme="dark"] .card .text-muted { opacity: 1 !important; }
+html[data-theme="dark"] .card .card-text { line-height: 1.45; }
+
+/* Ultimate fix: force ALL text inside news cards to bright in dark mode (except buttons/badges) */
+html[data-theme="dark"] .card:not(.filter-card) :where(h1,h2,h3,h4,h5,h6,p,small,span,li,div,a,strong,em) {
+  color: #e5e7eb !important;
+}
+html[data-theme="dark"] .card:not(.filter-card) :where(.btn,.badge,.btn-outline-primary,.btn-primary) {
+  color: inherit !important;
+}
+html[data-theme="dark"] .card:not(.filter-card) a { color: #e5e7eb !important; }
+
+
+
 
 
